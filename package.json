@@ -4,6 +4,9 @@
   "private": true,
   "description": "AI Reality Builder — Luxury AI-Powered PropTech SaaS for Home Design, 3D Walkthrough & Construction Planning in Pakistan (PKR)",
   "homepage": "https://airealitybuilder.com",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

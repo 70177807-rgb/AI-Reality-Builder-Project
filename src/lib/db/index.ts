@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
@@ -17,9 +18,17 @@ const globalForDb = globalThis as unknown as {
 
 function getSqlitePath(): string {
   const custom = process.env.LOCAL_SQLITE_PATH;
-  const resolved = custom
-    ? path.resolve(process.cwd(), custom)
-    : path.resolve(process.cwd(), 'data', 'airealitybuilder.sqlite');
+  if (custom) {
+    const customResolved = path.resolve(process.cwd(), custom);
+    const customDir = path.dirname(customResolved);
+    if (!fs.existsSync(customDir)) fs.mkdirSync(customDir, { recursive: true });
+    return customResolved;
+  }
+  // On Vercel serverless filesystem, use writable os.tmpdir() (/tmp) when Supabase is not yet linked
+  if (process.env.VERCEL) {
+    return path.join(os.tmpdir(), 'airealitybuilder.sqlite');
+  }
+  const resolved = path.resolve(process.cwd(), 'data', 'airealitybuilder.sqlite');
   const dir = path.dirname(resolved);
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true });
