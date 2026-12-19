@@ -1,0 +1,25 @@
+# Dependencies & Heavy Build Outputs
+node_modules/
+.next/
+out/
+dist/
+.vercel/
+
+# Environment & Secret Keys (Strictly Excluded — only .env.example is tracked)
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# Local Runtime SQLite Database & Client Uploads
+data/*.sqlite
+data/*.sqlite-shm
+data/*.sqlite-wal
+data/uploads/
+
+# TypeScript & OS Metadata
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+Thumbs.db

@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-alabaster: #faf9f5;
+    --ink-charcoal: #141518;
+    --accent-gold: #c5a059;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #faf9f5;
+    color: #141518;
+  }
+
+  body {
+    @apply bg-alabaster text-charcoal font-sans antialiased selection:bg-gold/25 selection:text-charcoal;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-xl border border-charcoal/10 shadow-luxury;
+  }
+
+  .glass-card-dark {
+    @apply bg-charcoal/85 backdrop-blur-xl border border-white/10 text-white shadow-luxury-dark;
+  }
+
+  .gold-hairline {
+    @apply border border-gold/35;
+  }
+
+  .btn-luxury-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-charcoal px-7 py-3.5 text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:bg-charcoal-soft hover:shadow-gold border border-gold/40 active:scale-[0.99] disabled:opacity-50;
+  }
+
+  .btn-luxury-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold tracking-wide text-charcoal transition-all duration-300 hover:bg-gold-light hover:shadow-gold active:scale-[0.99] disabled:opacity-50;
+  }
+
+  .btn-luxury-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-white/80 backdrop-blur-md px-7 py-3.5 text-sm font-semibold tracking-wide text-charcoal border border-charcoal/15 transition-all duration-300 hover:border-gold hover:bg-white active:scale-[0.99];
+  }
+
+  .input-luxury {
+    @apply w-full rounded-xl border border-charcoal/15 bg-white px-4 py-3 text-sm text-charcoal placeholder:text-charcoal-slate/60 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20 transition-all;
+  }
+
+  .architectural-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(20, 21, 24, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 21, 24, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
